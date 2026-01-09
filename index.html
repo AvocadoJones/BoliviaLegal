@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Guía práctica (Bolivia): cómo proteger la herencia de los hermanos menores</title>
+  <style>
+    :root{
+      --bg:#0b1220; --card:#0f1a33; --muted:#9fb0d0; --text:#eaf0ff;
+      --accent:#7cc0ff; --accent2:#a7ffcc; --warn:#ffd38a; --danger:#ff8aa0;
+      --border: rgba(255,255,255,.12);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:linear-gradient(180deg,#070c18, var(--bg));color:var(--text);line-height:1.45}
+    header{padding:32px 18px 12px;max-width:1100px;margin:0 auto}
+    h1{margin:0 0 10px;font-size:clamp(22px,3vw,34px)}
+    header p{margin:0;color:var(--muted);max-width:85ch}
+    main{max-width:1100px;margin:0 auto;padding:18px}
+    .grid{display:grid;grid-template-columns: 1.1fr .9fr;gap:16px}
+    @media (max-width: 980px){.grid{grid-template-columns:1fr}}
+    .card{background:rgba(15,26,51,.9);border:1px solid var(--border);border-radius:14px;padding:16px}
+    .card h2,.card h3{margin:0 0 10px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted);background:rgba(255,255,255,.03);font-size:13px;margin:6px 8px 0 0}
+    .pill b{color:var(--text);font-weight:600}
+    .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+    @media (max-width: 640px){.kpi{grid-template-columns:1fr}}
+    .kpi .item{padding:12px;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.03)}
+    .kpi .item .label{color:var(--muted);font-size:12px;margin-bottom:6px}
+    .kpi .item .value{font-size:15px}
+    a{color:var(--accent)}
+    ul{margin:10px 0 0 18px}
+    .steps{counter-reset: step}
+    .step{border:1px solid var(--border);border-radius:14px;padding:14px;margin:10px 0;background:rgba(255,255,255,.02)}
+    .step h3{display:flex;gap:10px;align-items:flex-start}
+    .badge{flex:0 0 auto;width:30px;height:30px;border-radius:10px;background:rgba(124,192,255,.18);border:1px solid rgba(124,192,255,.35);display:grid;place-items:center;font-weight:700}
+    .note{padding:12px;border-left:4px solid var(--accent);background:rgba(124,192,255,.08);border-radius:10px;margin-top:10px;color:var(--muted)}
+    .warn{border-left-color:var(--warn);background:rgba(255,211,138,.08)}
+    .danger{border-left-color:var(--danger);background:rgba(255,138,160,.08)}
+    .checklist label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;color:var(--muted)}
+    .checklist input{margin-top:3px}
+    details{border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02);margin:10px 0}
+    details summary{cursor:pointer;font-weight:650;color:var(--text)}
+    code,kbd{background:rgba(255,255,255,.06);border:1px solid var(--border);padding:2px 6px;border-radius:8px;color:var(--text)}
+    .btnbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    button{appearance:none;border:1px solid var(--border);background:rgba(255,255,255,.03);color:var(--text);padding:10px 12px;border-radius:12px;cursor:pointer}
+    button:hover{border-color:rgba(124,192,255,.6)}
+    .small{font-size:12px;color:var(--muted)}
+    footer{max-width:1100px;margin:0 auto;padding:18px 18px 28px;color:var(--muted)}
+    .twoCol{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    @media (max-width: 800px){.twoCol{grid-template-columns:1fr}}
+    .template{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12.5px;line-height:1.35;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:12px;padding:12px;color:#dbe7ff}
+    .tag{display:inline-block;margin-left:8px;font-size:12px;color:var(--muted);border:1px solid var(--border);padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.02)}
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Guía práctica (Bolivia): cómo proteger la herencia de los hermanos menores</h1>
+    <p>
+      Esta guía está diseñada para un escenario común: una familia con varios hijos (p. ej., 10 hermanos),
+      donde algunos hermanos mayores intentan excluir o retrasar la participación de los hermanos menores en la herencia.
+      Es una guía informativa (no sustituye asesoramiento legal). Para casos reales, conviene contratar un abogado en Bolivia.
+    </p>
+    <div>
+      <span class="pill"><b>Enfoque</b> Sucesión, declaratoria de herederos, acciones para reclamar derechos</span>
+      <span class="pill"><b>Clave</b> Documentar, inscribir, y frenar transferencias indebidas</span>
+      <span class="pill"><b>Si hay conflicto</b> Vía judicial + medidas cautelares</span>
+    </div>
+
+    <div class="kpi">
+      <div class="item">
+        <div class="label">Riesgo típico</div>
+        <div class="value">Venta/transferencia de bienes antes de repartir</div>
+      </div>
+      <div class="item">
+        <div class="label">Palabras clave</div>
+        <div class="value">“declaratoria de herederos”, “petición de herencia”, “anotación preventiva”</div>
+      </div>
+      <div class="item">
+        <div class="label">Objetivo práctico</div>
+        <div class="value">Asegurar reconocimiento como herederos y participación en la partición</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Columna principal -->
+    <section class="card">
+      <h2>1) Entender el mapa legal (en lenguaje claro)</h2>
+
+      <details open>
+        <summary>¿Qué derechos suelen tener los hijos/sucesores?</summary>
+        <div class="note">
+          En Bolivia, el régimen de sucesiones se rige principalmente por el <b>Código Civil</b>. En términos prácticos:
+          si el fallecido deja hijos, estos suelen estar dentro del grupo central de herederos. En muchos sistemas civiles
+          (incluido Bolivia), existe protección para herederos cercanos frente a intentos de excluirlos totalmente.
+        </div>
+        <ul>
+          <li><b>Si no hay testamento</b> (sucesión “ab-intestato”), la herencia se tramita con una <b>declaratoria de herederos</b> y luego la repartición/partición.</li>
+          <li><b>Si hay testamento</b>, igualmente puede haber reglas que protegen a ciertos herederos (por ejemplo, límites a la “libre disposición”).</li>
+          <li>Si hay conflicto, puede ser necesario ir <b>por vía judicial</b> y solicitar <b>medidas cautelares</b> para evitar que se “muevan” los bienes.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>¿Qué significa “petición de herencia”?</summary>
+        <div class="note">
+          Es una acción/figura mencionada en el marco del Código Civil que se usa para <b>hacer valer la cualidad de heredero</b>
+          frente a quien está poseyendo o administrando la herencia como si fuera exclusiva.
+          Útil cuando “te desconocen” o cuando otros se apropian de bienes.
+        </div>
+      </details>
+
+      <details>
+        <summary>¿Qué es “anotación preventiva” en Derechos Reales y por qué importa?</summary>
+        <div class="note warn">
+          La <b>anotación preventiva judicial</b> es un asiento/registro que hace constar que existe una
+          <b>restricción o litigio</b> respecto de un inmueble, por orden de autoridad competente.
+          Sirve para <b>desincentivar</b> y/o <b>limitar</b> transferencias durante el proceso.
+        </div>
+      </details>
+
+      <h2 style="margin-top:18px">2) Ruta recomendada paso a paso</h2>
+
+      <div class="steps">
+        <div class="step">
+          <h3><span class="badge">1</span> Reunir evidencia y “armar el expediente familiar”</h3>
+          <ul>
+            <li>Certificado de defunción del causante (fallecido).</li>
+            <li>Certificados de nacimiento de todos los hijos/hermanos (para acreditar parentesco).</li>
+            <li>Certificado de matrimonio/concubinato (si aplica) para el cónyuge/sobreviviente.</li>
+            <li>Listado preliminar de bienes: inmuebles, vehículos, cuentas, acciones, deudas.</li>
+            <li>Pruebas de posibles maniobras: ventas recientes, contratos, poderes, transferencias.</li>
+          </ul>
+          <div class="note">
+            Consejo: hagan un <b>documento compartido</b> (Drive/Notion) con copias escaneadas, fechas, y una línea de tiempo.
+          </div>
+        </div>
+
+        <div class="step">
+          <h3><span class="badge">2</span> Confirmar si hay testamento (y dónde)</h3>
+          <ul>
+            <li>Preguntar formalmente en familia y buscar papeles personales.</li>
+            <li>Consultar con Notarías/Registros donde el causante solía tramitar documentos.</li>
+          </ul>
+          <div class="note warn">
+            Si los hermanos mayores “ocultan” información, el abogado puede orientar sobre requerimientos formales y vías para obtener copias.
+          </div>
+        </div>
+
+        <div class="step">
+          <h3><span class="badge">3</span> Iniciar la declaratoria de herederos (si no hay testamento o si corresponde)</h3>
+          <ul>
+            <li>La declaratoria identifica y reconoce formalmente a los herederos en una sucesión sin testamento.</li>
+            <li>Cuando hay <b>consenso</b>, suele tramitarse por <b>vía notarial</b>.</li>
+            <li>Si hay <b>oposición o conflicto</b>, puede requerirse <b>vía judicial</b>.</li>
+          </ul>
+          <div class="note">
+            Objetivo práctico: que el “hermano menor” quede <b>formalmente reconocido</b> como heredero para participar en la administración y partición.
+          </div>
+        </div>
+
+        <div class="step">
+          <h3><span class="badge">4</span> “Congelar” el riesgo: pedir medidas para evitar ventas/traspasos</h3>
+          <ul>
+            <li>Si hay inmuebles, preguntar al abogado por solicitar <b>anotación preventiva</b> u otras medidas cautelares.</li>
+            <li>Si hay cuentas/bienes muebles, explorar medidas equivalentes según el caso (depende del bien y del juez).</li>
+          </ul>
+          <div class="note danger">
+            Si sospechan que van a vender o transferir <b>ya</b>, actúen rápido: el tiempo es enemigo en herencias conflictivas.
+          </div>
+        </div>
+
+        <div class="step">
+          <h3><span class="badge">5</span> Solicitar inventario, administración y partición transparente</h3>
+          <ul>
+            <li>Inventario formal de bienes y deudas.</li>
+            <li>Administración temporal con rendición de cuentas (si alguien ya está administrando).</li>
+            <li>Partición: reparto conforme al régimen aplicable (intestado/testamento + límites legales).</li>
+          </ul>
+          <div class="note">
+            Una táctica frecuente de exclusión es “administrar” sin rendir cuentas. Exijan <b>transparencia</b> y registro de movimientos.
+          </div>
+        </div>
+
+        <div class="step">
+          <h3><span class="badge">6</span> Si los excluyen: acciones típicas (con el abogado)</h3>
+          <ul>
+            <li><b>Acción de petición de herencia</b> (cuando se desconoce tu calidad de heredero o te privan de la herencia).</li>
+            <li>Impugnaciones contra actos que lesionen derechos hereditarios (según el caso: nulidad, simulación, etc.).</li>
+            <li>Medidas cautelares complementarias para asegurar bienes.</li>
+          </ul>
+          <div class="note warn">
+            El “nombre” exacto de la demanda y la estrategia dependen de los hechos, los bienes involucrados y la documentación disponible.
+          </div>
+        </div>
+
+        <div class="step">
+          <h3><span class="badge">7</span> Cierre: adjudicación/inscripción y cobro efectivo</h3>
+          <ul>
+            <li>Formalizar adjudicaciones (escrituras/actas) y <b>registrar</b> en Derechos Reales cuando corresponda.</li>
+            <li>Actualizar titularidades de vehículos/acciones/cuentas.</li>
+            <li>Si hay venta para repartir, exigir trazabilidad (cuentas, recibos, depósitos).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 style="margin-top:18px">3) Poder (o no) dar Poder Notarial / Poder de Representación</h2>
+
+      <details open>
+        <summary>¿Es obligatorio dar poder al abogado?</summary>
+        <div class="note">
+          En muchos casos, no es “obligatorio” dar un poder amplio para iniciar pasos preliminares, pero en la práctica
+          un <b>poder</b> (general o especial) puede facilitar que el abogado presente memoriales, haga trámites y reciba notificaciones
+          sin que el heredero tenga que estar presente en cada acto.
+        </div>
+      </details>
+
+      <details>
+        <summary>Ventajas concretas de otorgar poder (y cómo hacerlo más seguro)</summary>
+        <ul>
+          <li><b>Rapidez</b>: menos viajes y firmas presenciales.</li>
+          <li><b>Coordinación</b>: si varios hermanos viven fuera de Bolivia, el poder permite una estrategia unificada.</li>
+          <li><b>Trámites repetitivos</b>: certificaciones, presentaciones, diligencias, seguimiento en oficinas.</li>
+        </ul>
+        <div class="note warn">
+          Recomendación práctica: pidan un <b>poder especial</b> (no “generalísimo”) con facultades acotadas:
+          <b>gestionar el proceso</b>, <b>presentar documentos</b>, <b>solicitar medidas</b>, pero
+          <b>sin</b> facultad de “cobrar y disponer” salvo que ustedes lo quieran y quede estrictamente regulado.
+        </div>
+      </details>
+
+      <details>
+        <summary>¿Un poder le permite al abogado “quedarse con el dinero”?</summary>
+        <div class="note danger">
+          No debería. El poder es para <b>actuar en tu nombre</b>, no para convertirse en dueño.
+          Lo que sí existe son <b>honorarios</b> (fijos, por etapas o porcentaje) pactados por contrato.
+          Para reducir riesgos: contrato por escrito, recibos, cuenta separada, y reglas claras sobre cómo se reciben y transfieren fondos.
+        </div>
+      </details>
+    </section>
+
+    <!-- Columna lateral -->
+    <aside class="card">
+      <h2>Checklist rápido</h2>
+      <div class="checklist" id="checklist">
+        <label><input type="checkbox"> Tengo certificado de defunción</label>
+        <label><input type="checkbox"> Tengo mi certificado de nacimiento</label>
+        <label><input type="checkbox"> Identifiqué a TODOS los posibles herederos</label>
+        <label><input type="checkbox"> Hice lista de bienes (inmuebles, vehículos, cuentas)</label>
+        <label><input type="checkbox"> Hay señales de “movimientos” (ventas, poderes, transferencias)</label>
+        <label><input type="checkbox"> Consulté si hay testamento</label>
+        <label><input type="checkbox"> Contacté abogado en Bolivia y definí estrategia (notarial vs judicial)</label>
+        <label><input type="checkbox"> Evalué medidas para proteger inmuebles (anotación preventiva)</label>
+      </div>
+
+      <div class="btnbar">
+        <button onclick="window.print()">Imprimir / PDF</button>
+        <button onclick="resetChecks()">Reiniciar checklist</button>
+        <button onclick="expandAll()">Abrir todo</button>
+        <button onclick="collapseAll()">Cerrar todo</button>
+      </div>
+      <p class="small">Tip: si van a compartir esta web, pueden alojarla en GitHub Pages o Cloudflare Pages.</p>
+
+      <h2 style="margin-top:18px">Plantillas útiles</h2>
+      <div class="twoCol">
+        <div>
+          <h3>Mensaje a la familia <span class="tag">tono firme</span></h3>
+          <div class="template">
+Asunto: Coordinación formal sobre la sucesión de [NOMBRE DEL CAUSANTE]
+
+Hola a todos,
+Para evitar malentendidos y asegurar que se respete el derecho de todos los herederos, solicitamos:
+
+1) Confirmación de si existe testamento (y copia, si corresponde).
+2) Inventario preliminar de bienes y deudas.
+3) Que cualquier decisión sobre venta/transferencia de bienes se suspenda hasta contar con declaratoria y acuerdo formal.
+
+Proponemos una reunión (presencial o virtual) el [FECHA] para definir un plan transparente.
+Gracias.
+          </div>
+        </div>
+        <div>
+          <h3>Lista de preguntas para el abogado <span class="tag">primera consulta</span></h3>
+          <div class="template">
+1) ¿Este caso conviene por vía notarial o judicial? ¿Por qué?
+2) ¿Qué documentos faltan y cómo obtenerlos?
+3) ¿Qué medidas cautelares recomienda para inmuebles y otros bienes?
+4) ¿Conviene solicitar anotación preventiva en Derechos Reales?
+5) ¿Qué costos aproximados y plazos por etapa?
+6) ¿Recomienda poder especial? ¿Con qué facultades exactas?
+7) ¿Cómo se manejarán fondos: cuenta, recibos, rendición de cuentas?
+8) Estrategia si los hermanos mayores ya vendieron o transfirieron bienes.
+          </div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:18px">Señales de alerta (fraude / abuso)</h2>
+      <ul>
+        <li>Presión para firmar “renuncias” sin explicación.</li>
+        <li>Documentos sin copias, sin sello, o sin notaría clara.</li>
+        <li>“Poder” demasiado amplio (faculta vender, cobrar y disponer sin controles).</li>
+        <li>Ventas rápidas a “amigos” o precios fuera de mercado.</li>
+        <li>Negativa a compartir inventario o estados de cuenta.</li>
+      </ul>
+      <div class="note danger">
+        Si ven 2 o más señales, traten el caso como “alto riesgo”: abogado + medidas cautelares tempranas.
+      </div>
+
+      <h2 style="margin-top:18px">Fuentes y lectura base (para orientar la conversación con el abogado)</h2>
+      <ul class="small">
+        <li>Código Civil de Bolivia (PDF): <a href="https://www.oas.org/dil/esp/codigo_civil_bolivia.pdf" target="_blank" rel="noopener">OAS / DIL</a></li>
+        <li>Procedimiento en Derechos Reales: anotación preventiva judicial (manual del Órgano Judicial): <a href="https://cm.organojudicial.gob.bo/consejo/manualprocedimientosddrr/9_-inscripcion-de-anotacion-pr.html" target="_blank" rel="noopener">Órgano Judicial</a></li>
+        <li>Explicación práctica: declaratoria de herederos por vía notarial (requisitos y pasos): <a href="https://abogado.bolivia.bo/declaratoria-de-herederos-por-via-notarial-requisitos-y-pasos-para-una-sucesion-sin-conflicto/" target="_blank" rel="noopener">abogado.bolivia.bo</a></li>
+        <li>Artículo divulgativo sobre declaratoria de herederos: <a href="https://unifranz.edu.bo/blog/declaratoria-de-herederos-tramite-de-reclamar-patrimonio-heredado/" target="_blank" rel="noopener">UNIFRANZ</a></li>
+        <li>Nota divulgativa sobre plazos/prescripción relacionados con herencia (menciona art. 1029 CC): <a href="https://unifranz.edu.bo/blog/herencia-derecho-a-heredar/" target="_blank" rel="noopener">UNIFRANZ</a></li>
+        <li>Comentario divulgativo sobre “petición de herencia” (art. 49): <a href="https://paradaabogados.com/codigo-civil-bolivia/art-49-peticion-de-herencla-y-otros-derechos/" target="_blank" rel="noopener">paradaabogados.com</a></li>
+      </ul>
+      <p class="small">
+        Nota: estas fuentes son para orientación. La estrategia legal concreta depende de hechos y documentos del caso.
+      </p>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="card" style="padding:14px">
+      <h2>Mini-resumen: qué deben hacer los hermanos menores (en una frase)</h2>
+      <p style="margin:8px 0 0">
+        <b>Documentar parentesco y bienes, iniciar reconocimiento formal (declaratoria), y si hay riesgo de maniobras,
+        activar vía judicial con medidas para proteger los bienes (p. ej., anotación preventiva) mientras se exige inventario y partición transparente.</b>
+      </p>
+      <p class="small" style="margin-top:10px">
+        Si quieres, puedo adaptar esta web a tu caso con campos rellenables (nombres, fechas, lista de bienes) y una “línea de tiempo” interactiva.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Checklist persistence (localStorage)
+    const KEY = "herencia_bo_checklist_v1";
+    const checklist = document.getElementById("checklist");
+    const boxes = Array.from(checklist.querySelectorAll("input[type=checkbox]"));
+
+    function saveChecks(){
+      const state = boxes.map(b => b.checked);
+      localStorage.setItem(KEY, JSON.stringify(state));
+    }
+    function loadChecks(){
+      try{
+        const raw = localStorage.getItem(KEY);
+        if(!raw) return;
+        const state = JSON.parse(raw);
+        boxes.forEach((b,i)=> b.checked = Boolean(state[i]));
+      }catch(e){}
+    }
+    boxes.forEach(b => b.addEventListener("change", saveChecks));
+    loadChecks();
+
+    function resetChecks(){
+      boxes.forEach(b => b.checked = false);
+      saveChecks();
+    }
+
+    function expandAll(){
+      document.querySelectorAll("details").forEach(d => d.open = true);
+    }
+    function collapseAll(){
+      document.querySelectorAll("details").forEach(d => d.open = false);
+    }
+  </script>
+</body>
+</html>
